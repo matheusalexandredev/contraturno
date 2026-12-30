@@ -6,7 +6,7 @@ Plataforma para professores particulares organizarem alunos e aulas.
 
 ## Tecnologias
 
-- PostgreSQL (em uso)
+- MySQL 8.0 (em uso)
 - Java, Spring Boot e JPA (próxima etapa)
 - Angular (planejado)
 
@@ -35,12 +35,12 @@ erDiagram
 
 ## Como rodar o banco
 
-Com o PostgreSQL instalado, na pasta do projeto:
+Com o MySQL 8.0 instalado, na pasta do projeto:
 
 ```bash
-psql -U postgres -c "CREATE DATABASE contraturno"
-psql -U postgres -d contraturno -v ON_ERROR_STOP=1 -f db/schema.sql
-psql -U postgres -d contraturno -v ON_ERROR_STOP=1 -f db/testes.sql
+mysql -u root -p -e "CREATE DATABASE contraturno CHARACTER SET utf8mb4"
+mysql -u root -p contraturno -e "source db/schema.sql"
+mysql -u root -p contraturno -e "source db/testes.sql"
 ```
 
 O último comando deve mostrar seis linhas com `OK`. Os dados de teste são desfeitos no final.
