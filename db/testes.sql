@@ -1,27 +1,39 @@
 -- Testa as regras do schema.sql. Pode rodar quantas vezes quiser:
--- o ROLLBACK no final desfaz todos os dados inseridos.
+-- o ROLLBACK desfaz todos os dados inseridos.
 -- Se alguma regra não funcionar, o script para com "FALHOU".
 
-BEGIN;
+DROP PROCEDURE IF EXISTS testar_regras;
 
-DO $$
-DECLARE
-    v_professor BIGINT;
-    v_login     BIGINT;
-    v_aluno     BIGINT;
+DELIMITER $$
+
+CREATE PROCEDURE testar_regras()
 BEGIN
+    DECLARE v_professor BIGINT;
+    DECLARE v_login     BIGINT;
+    DECLARE v_aluno     BIGINT;
+    DECLARE v_erro      INT DEFAULT 0;
+
+    -- Qualquer erro inesperado desfaz tudo e aparece na tela.
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
     -- Casos que devem funcionar
     INSERT INTO usuario (nome, email, senha_hash, perfil)
-    VALUES ('Professora Teste', 'prof@teste.local', 'hash-de-teste', 'PROFESSOR')
-    RETURNING id INTO v_professor;
+    VALUES ('Professora Teste', 'prof@teste.local', 'hash-de-teste', 'PROFESSOR');
+    SET v_professor = LAST_INSERT_ID();
 
     INSERT INTO usuario (nome, email, senha_hash, perfil)
-    VALUES ('Aluno Teste', 'aluno@teste.local', 'hash-de-teste', 'ALUNO')
-    RETURNING id INTO v_login;
+    VALUES ('Aluno Teste', 'aluno@teste.local', 'hash-de-teste', 'ALUNO');
+    SET v_login = LAST_INSERT_ID();
 
     INSERT INTO aluno (professor_id, nome)
-    VALUES (v_professor, 'Aluno sem login')
-    RETURNING id INTO v_aluno;
+    VALUES (v_professor, 'Aluno sem login');
+    SET v_aluno = LAST_INSERT_ID();
 
     INSERT INTO aluno (professor_id, nome)
     VALUES (v_professor, 'Outro aluno sem login');
@@ -30,50 +42,72 @@ BEGIN
     VALUES (v_professor, v_login, 'Aluno com login');
 
     INSERT INTO aula (aluno_id, inicio, fim)
-    VALUES (v_aluno, '2027-01-11 14:00-03', '2027-01-11 15:00-03');
+    VALUES (v_aluno, '2027-01-11 17:00:00', '2027-01-11 18:00:00');
 
-    RAISE NOTICE 'OK: cadastros validos aceitos';
-
-    -- Casos que o banco deve recusar
+    -- Casos que o banco deve recusar.
+    -- Cada bloco guarda o código do erro esperado em v_erro.
     BEGIN
+        DECLARE CONTINUE HANDLER FOR 1062 SET v_erro = 1062; -- valor repetido
         INSERT INTO usuario (nome, email, senha_hash, perfil)
         VALUES ('Repetido', 'prof@teste.local', 'hash-de-teste', 'ALUNO');
-        RAISE EXCEPTION 'FALHOU: aceitou e-mail repetido';
-    EXCEPTION WHEN unique_violation THEN
-        RAISE NOTICE 'OK: e-mail repetido recusado';
     END;
+    IF v_erro <> 1062 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALHOU: aceitou e-mail repetido';
+    END IF;
 
+    SET v_erro = 0;
     BEGIN
+        DECLARE CONTINUE HANDLER FOR 1265 SET v_erro = 1265; -- valor fora do ENUM
         INSERT INTO usuario (nome, email, senha_hash, perfil)
         VALUES ('Diretor', 'diretor@teste.local', 'hash-de-teste', 'DIRETOR');
-        RAISE EXCEPTION 'FALHOU: aceitou perfil DIRETOR';
-    EXCEPTION WHEN check_violation THEN
-        RAISE NOTICE 'OK: perfil inexistente recusado';
     END;
+    IF v_erro <> 1265 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALHOU: aceitou perfil DIRETOR';
+    END IF;
 
+    SET v_erro = 0;
     BEGIN
+        DECLARE CONTINUE HANDLER FOR 1062 SET v_erro = 1062; -- valor repetido
         INSERT INTO aluno (professor_id, usuario_id, nome)
         VALUES (v_professor, v_login, 'Ficha duplicada');
-        RAISE EXCEPTION 'FALHOU: aceitou ficha duplicada';
-    EXCEPTION WHEN unique_violation THEN
-        RAISE NOTICE 'OK: ficha duplicada recusada';
     END;
+    IF v_erro <> 1062 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALHOU: aceitou ficha duplicada';
+    END IF;
 
+    SET v_erro = 0;
     BEGIN
+        DECLARE CONTINUE HANDLER FOR 3819 SET v_erro = 3819; -- regra CHECK violada
         INSERT INTO aula (aluno_id, inicio, fim)
-        VALUES (v_aluno, '2027-01-11 15:00-03', '2027-01-11 14:00-03');
-        RAISE EXCEPTION 'FALHOU: aceitou aula que termina antes de comecar';
-    EXCEPTION WHEN check_violation THEN
-        RAISE NOTICE 'OK: aula com fim antes do inicio recusada';
+        VALUES (v_aluno, '2027-01-11 18:00:00', '2027-01-11 17:00:00');
     END;
+    IF v_erro <> 3819 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALHOU: aceitou aula que termina antes de comecar';
+    END IF;
 
+    SET v_erro = 0;
     BEGIN
+        DECLARE CONTINUE HANDLER FOR 1452 SET v_erro = 1452; -- chave estrangeira inexistente
         INSERT INTO aula (aluno_id, inicio, fim)
-        VALUES (-1, '2027-01-11 14:00-03', '2027-01-11 15:00-03');
-        RAISE EXCEPTION 'FALHOU: aceitou aula de aluno inexistente';
-    EXCEPTION WHEN foreign_key_violation THEN
-        RAISE NOTICE 'OK: aula de aluno inexistente recusada';
+        VALUES (-1, '2027-01-11 17:00:00', '2027-01-11 18:00:00');
     END;
-END $$;
+    IF v_erro <> 1452 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALHOU: aceitou aula de aluno inexistente';
+    END IF;
 
-ROLLBACK;
+    ROLLBACK;
+
+    -- Só chega aqui se todos os casos passaram.
+    SELECT 'OK: cadastros validos aceitos' AS resultado
+    UNION ALL SELECT 'OK: e-mail repetido recusado'
+    UNION ALL SELECT 'OK: perfil inexistente recusado'
+    UNION ALL SELECT 'OK: ficha duplicada recusada'
+    UNION ALL SELECT 'OK: aula com fim antes do inicio recusada'
+    UNION ALL SELECT 'OK: aula de aluno inexistente recusada';
+END $$
+
+DELIMITER ;
+
+CALL testar_regras();
+
+DROP PROCEDURE testar_regras;
