@@ -51,6 +51,10 @@ public class Usuario {
         this.criadoEm = Instant.now();
     }
 
+    public void alterarSenha(String novoSenhaHash) {
+        this.senhaHash = novoSenhaHash;
+    }
+
     public Long getId() {
         return id;
     }

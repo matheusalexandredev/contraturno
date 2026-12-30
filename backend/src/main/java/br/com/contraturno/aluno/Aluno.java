@@ -47,6 +47,20 @@ public class Aluno {
         this.criadoEm = Instant.now();
     }
 
+    public void atualizar(String nome, String email, String telefone) {
+        this.nome = nome;
+        this.email = email;
+        this.telefone = telefone;
+    }
+
+    public void alterarAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public void vincularLogin(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
     public Long getId() {
         return id;
     }

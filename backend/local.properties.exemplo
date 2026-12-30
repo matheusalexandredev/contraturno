@@ -1,4 +1,6 @@
-# Copie este arquivo com o nome local.properties e preencha a senha do MySQL.
+# Copie este arquivo com o nome local.properties e preencha os valores.
 # Se a senha tiver barra invertida (\), escreva duas (\\).
 DB_USUARIO=root
 DB_SENHA=
+# Texto aleatório com 32 caracteres ou mais. Quem tem esta chave consegue criar logins falsos.
+JWT_SEGREDO=
