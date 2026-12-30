@@ -1,0 +1,9 @@
+# Senhas e configurações só deste computador
+local*.properties
+
+# Arquivos gerados
+target/
+
+# IntelliJ
+.idea/
+*.iml

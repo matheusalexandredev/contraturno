@@ -1,0 +1,4 @@
+# Copie este arquivo com o nome local.properties e preencha a senha do MySQL.
+# Se a senha tiver barra invertida (\), escreva duas (\\).
+DB_USUARIO=root
+DB_SENHA=
