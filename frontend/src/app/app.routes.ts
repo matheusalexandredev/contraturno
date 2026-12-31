@@ -27,10 +27,15 @@ export const routes: Routes = [
         title: 'Início | Contraturno',
         loadComponent: () => import('./inicio/inicio').then((m) => m.Inicio),
       },
-            {
+      {
         path: 'alunos',
         title: 'Alunos | Contraturno',
         loadComponent: () => import('./alunos/alunos').then((m) => m.Alunos),
+      },
+      {
+        path: 'agenda',
+        title: 'Agenda | Contraturno',
+        loadComponent: () => import('./agenda/agenda').then((m) => m.Agenda),
       },
     ],
   },

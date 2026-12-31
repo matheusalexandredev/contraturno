@@ -1,0 +1,79 @@
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
+}
+
+.topo p { margin-top: 0.375rem; color: var(--tinta-fraca); }
+
+.semanas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.semanas button, .cancelar {
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid #8492bd;
+  border-radius: 4px;
+  background: none;
+  color: var(--caneta);
+  font: inherit;
+  cursor: pointer;
+}
+
+.semanas button:hover { background: var(--mesa); }
+
+.aviso { margin-top: 1.5rem; }
+
+/* Uma coluna por dia, com linhas finas como as de uma folha de horários. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 2rem 0 1rem;
+  border: 1px solid var(--pauta);
+}
+
+.grade section { min-height: 16rem; padding: 0.625rem 0.375rem; }
+.grade section + section { border-left: 1px solid var(--pauta); }
+
+.grade h2 { padding: 0 0.25rem 0.625rem; font: 400 1rem/1.25 var(--texto); letter-spacing: 0; }
+.grade h2 span { font-weight: 700; }
+.grade h2 small { margin-left: 0.25rem; color: var(--caneta); font-size: 0.875rem; }
+
+.hoje { background: var(--mesa); }
+
+.aula {
+  display: grid;
+  width: 100%;
+  margin-bottom: 0.375rem;
+  padding: 0.5rem;
+  border: 0;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  font: 400 0.9375rem/1.35 var(--texto);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.aula.realizada { background: #dbe4ff; }
+.aula.cancelada { background: none; box-shadow: inset 0 0 0 1px #8492bd; color: var(--tinta-fraca); }
+.aula.cancelada strong { font-weight: 400; text-decoration: line-through; }
+.aula[aria-pressed='true'] { box-shadow: inset 0 0 0 2.5px var(--caneta); }
+
+.detalhes { max-width: 40rem; margin-top: 1.5rem; padding-left: 1rem; border-left: 4px solid var(--marca-texto); }
+.detalhes p { margin-top: 0.5rem; }
+.observacoes { white-space: pre-line; overflow-wrap: anywhere; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.cancelar { border-color: var(--vermelha); color: var(--vermelha); }
+.cancelar:hover { background: #fdf0ef; }
+
+app-marcar-aula { display: grid; gap: 1rem; max-width: 26rem; margin-top: 3rem; }
+
+/* No celular, os dias ficam um embaixo do outro, e os vazios ocupam só uma linha. */
+@media (max-width: 52rem) {
+  .grade { grid-template-columns: 1fr; }
+  .grade section { min-height: 0; padding: 0.625rem; }
+  .grade section + section { border-top: 1px solid var(--pauta); border-left: 0; }
+  .grade .vazio h2 { padding-bottom: 0; color: var(--tinta-fraca); }
+}

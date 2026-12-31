@@ -3,6 +3,7 @@
   <nav aria-label="Principal">
     <a routerLink="/" routerLinkActive="atual" ariaCurrentWhenActive="page"
        [routerLinkActiveOptions]="{ exact: true }">Início</a>
+    <a routerLink="/agenda" routerLinkActive="atual" ariaCurrentWhenActive="page">Agenda</a>
     @if (usuario()?.perfil === 'PROFESSOR') {
       <a routerLink="/alunos" routerLinkActive="atual" ariaCurrentWhenActive="page">Alunos</a>
     }

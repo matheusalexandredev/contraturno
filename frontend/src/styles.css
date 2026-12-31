@@ -52,7 +52,7 @@ a { color: var(--caneta); text-underline-offset: 0.2em; }
 .campo .dica { color: var(--tinta-fraca); font-size: 0.9375rem; }
 .campo .erro { color: var(--vermelha); font-size: 0.9375rem; }
 
-.campo input {
+.campo input, .campo select, .campo textarea {
   width: 100%;
   padding: 0.6875rem 0.75rem;
   border: 1.5px solid #8492bd;
@@ -61,6 +61,8 @@ a { color: var(--caneta); text-underline-offset: 0.2em; }
   color: inherit;
   font: inherit;
 }
+
+.campo textarea { min-height: 5rem; resize: vertical; }
 
 .campo input[aria-invalid='true'] { border-color: var(--vermelha); }
 

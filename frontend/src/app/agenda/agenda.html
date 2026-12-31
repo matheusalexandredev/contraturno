@@ -1,0 +1,73 @@
+<div class="topo">
+  <div>
+    <h1>Agenda</h1>
+    <p>{{ dias()[0].data | date: "d 'de' MMMM" }} a {{ dias()[6].data | date: "d 'de' MMMM 'de' y" }}</p>
+  </div>
+  <div class="semanas">
+    <button type="button" (click)="mudarSemana(-1)">Semana anterior</button>
+    <button type="button" (click)="irParaHoje()">Hoje</button>
+    <button type="button" (click)="mudarSemana(1)">Próxima semana</button>
+  </div>
+</div>
+
+@if (erro()) {
+  <p class="aviso de-erro" role="alert">{{ erro() }}</p>
+}
+
+<div class="grade" [attr.aria-busy]="carregando()">
+  @for (dia of dias(); track dia.data.getTime()) {
+    <section [class.hoje]="dia.hoje" [class.vazio]="dia.aulas.length === 0">
+      <h2>
+        {{ dia.data | date: 'EEE' }}
+        <span>{{ dia.data | date: 'd' }}</span>
+        @if (dia.hoje) {
+          <small>hoje</small>
+        }
+      </h2>
+      @for (aula of dia.aulas; track aula.id) {
+        <button type="button" class="aula" [class.realizada]="aula.status === 'REALIZADA'"
+                [class.cancelada]="aula.status === 'CANCELADA'"
+                [attr.aria-pressed]="aula.id === idSelecionado()" (click)="selecionar(aula)">
+          <span>{{ aula.inicio | date: 'HH:mm' }} às {{ aula.fim | date: 'HH:mm' }}</span>
+          <strong>{{ ehProfessor ? aula.alunoNome : aula.professorNome }}</strong>
+          @if (aula.status !== 'AGENDADA') {
+            <span>{{ nomeDoStatus[aula.status] }}</span>
+          }
+        </button>
+      }
+    </section>
+  }
+</div>
+
+@if (carregando()) {
+  <p role="status">Carregando as aulas…</p>
+} @else if (!erro() && aulas().length === 0) {
+  <p>Nenhuma aula nesta semana.</p>
+}
+
+@if (selecionada(); as aula) {
+  <section class="detalhes" aria-live="polite">
+    <h2>{{ ehProfessor ? aula.alunoNome : 'Aula com ' + aula.professorNome }}</h2>
+    <p>
+      {{ aula.inicio | date: "EEEE, d 'de' MMMM" }}, das {{ aula.inicio | date: 'HH:mm' }} às
+      {{ aula.fim | date: 'HH:mm' }}. {{ nomeDoStatus[aula.status] }}.
+    </p>
+    @if (aula.observacoes) {
+      <p class="observacoes">{{ aula.observacoes }}</p>
+    }
+    @if (ehProfessor) {
+      <div class="acoes">
+        @if (aula.status === 'AGENDADA') {
+          <button class="botao" type="button" (click)="alterarStatus(aula, 'REALIZADA')">Marcar como realizada</button>
+          <button class="cancelar" type="button" (click)="alterarStatus(aula, 'CANCELADA')">Cancelar aula</button>
+        } @else {
+          <button class="botao" type="button" (click)="alterarStatus(aula, 'AGENDADA')">Voltar para agendada</button>
+        }
+      </div>
+    }
+  </section>
+}
+
+@if (ehProfessor) {
+  <app-marcar-aula (marcada)="aoMarcar($event)" />
+}

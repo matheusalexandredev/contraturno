@@ -1,5 +1,5 @@
 h1 { overflow-wrap: anywhere; }
-section { margin-top: 2.5rem; }
+section { max-width: 52rem; margin-top: 2.5rem; }
 
 h2 { margin-bottom: 1rem; }
 

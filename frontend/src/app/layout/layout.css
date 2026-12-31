@@ -32,6 +32,6 @@ button {
 
 button:hover { background: var(--caneta-escura); }
 
-main { max-width: 60rem; padding: 2.5rem clamp(1.25rem, 5vw, 4.5rem) 4rem; }
+main { max-width: 82rem; padding: 2.5rem clamp(1.25rem, 5vw, 4.5rem) 4rem; }
 
 @media (max-width: 34rem) { .nome { display: none; } }

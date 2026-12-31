@@ -10,3 +10,11 @@ export interface Aula {
   status: StatusAula;
   observacoes: string | null;
 }
+
+// O mesmo formato do AulaRequisicao do back-end.
+export interface DadosDaAula {
+  alunoId: number;
+  inicio: string;
+  fim: string;
+  observacoes: string;
+}

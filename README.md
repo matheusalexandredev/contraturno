@@ -2,7 +2,7 @@
 
 Plataforma para professores particulares organizarem alunos e aulas.
 
-**Status:** em desenvolvimento. A API da primeira versão está pronta e as telas estão em construção.
+**Status:** em desenvolvimento. O professor já cadastra alunos e organiza a agenda pelas telas.
 
 ## Tecnologias
 
@@ -18,7 +18,9 @@ Plataforma para professores particulares organizarem alunos e aulas.
 - [x] Login de professor e aluno
 - [x] Agenda de aulas
 - [x] Telas de login, cadastro e início
-- [ ] Telas de alunos e agenda
+- [x] Telas de alunos e agenda
+- [ ] Editar aluno e criar o login dele pela tela
+- [ ] Colocar no ar
 - [ ] Plano de estudos, evolução com gráficos, mensalidades e chat
 
 ## Pastas

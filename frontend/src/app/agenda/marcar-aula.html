@@ -1,0 +1,39 @@
+<h2>Marcar aula</h2>
+
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="marcar()">
+  <div class="campo">
+    <label for="aluno">Aluno</label>
+    <select id="aluno" formControlName="alunoId">
+      <option [ngValue]="0">Escolha o aluno</option>
+      @for (aluno of alunos(); track aluno.id) {
+        <option [ngValue]="aluno.id">{{ aluno.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label for="data">Dia</label>
+    <input id="data" type="date" formControlName="data">
+  </div>
+
+  <div class="campo">
+    <label for="inicio">Início</label>
+    <input id="inicio" type="time" formControlName="inicio">
+  </div>
+
+  <div class="campo">
+    <label for="fim">Fim</label>
+    <input id="fim" type="time" formControlName="fim">
+  </div>
+
+  <div class="campo">
+    <label for="observacoes">Observações (opcional)</label>
+    <textarea id="observacoes" formControlName="observacoes"></textarea>
+  </div>
+
+  @if (erro()) {
+    <p class="aviso de-erro" role="alert">{{ erro() }}</p>
+  }
+
+  <button class="botao" type="submit" [disabled]="formulario.invalid || enviando()">Marcar aula</button>
+</form>
