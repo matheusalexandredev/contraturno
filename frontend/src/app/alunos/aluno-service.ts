@@ -16,4 +16,8 @@ export class AlunoService {
   cadastrar(dados: DadosDoAluno): Observable<Aluno> {
     return this.http.post<Aluno>(`${API_URL}/alunos`, dados);
   }
+
+  alterarAtivo(id: number, ativo: boolean): Observable<Aluno> {
+    return this.http.patch<Aluno>(`${API_URL}/alunos/${id}/ativo`, { ativo });
+  }
 }

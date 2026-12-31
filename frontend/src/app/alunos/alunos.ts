@@ -18,6 +18,8 @@ export class Alunos {
   protected readonly carregando = signal(true);
   protected readonly erro = signal('');
   protected readonly erroDoFormulario = signal('');
+  protected readonly enviando = signal(false);
+  protected readonly erroDaLista = signal('');
 
   protected readonly formulario = inject(NonNullableFormBuilder).group({
     nome: ['', [Validators.required, Validators.maxLength(120)]],
@@ -30,17 +32,30 @@ export class Alunos {
   }
 
   protected cadastrar(): void {
-    if (this.formulario.invalid) {
+    if (this.formulario.invalid || this.enviando()) {
       return;
     }
 
+    this.enviando.set(true); // impede que dois cliques cadastrem duas vezes
     this.erroDoFormulario.set('');
     this.alunoService.cadastrar(this.formulario.getRawValue()).subscribe({
       next: () => {
+        this.enviando.set(false);
         this.formulario.reset();
         this.carregar();
       },
-      error: (erro: unknown) => this.erroDoFormulario.set(lerErro(erro).mensagem),
+      error: (erro: unknown) => {
+        this.enviando.set(false);
+        this.erroDoFormulario.set(lerErro(erro).mensagem);
+      },
+    });
+  }
+
+  protected alternarAtivo(aluno: Aluno): void {
+    this.erroDaLista.set('');
+    this.alunoService.alterarAtivo(aluno.id, !aluno.ativo).subscribe({
+      next: () => this.carregar(),
+      error: (erro: unknown) => this.erroDaLista.set(lerErro(erro).mensagem),
     });
   }
 

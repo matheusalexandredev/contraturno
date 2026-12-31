@@ -9,12 +9,18 @@
     } @else if (erro()) {
       <p class="aviso de-erro" role="alert">{{ erro() }}</p>
     } @else {
+      @if (erroDaLista()) {
+        <p class="aviso de-erro" role="alert">{{ erroDaLista() }}</p>
+      }
       <ul>
         @for (aluno of alunos(); track aluno.id) {
-          <li>
+          <li [class.inativo]="!aluno.ativo">
             <span class="nome">{{ aluno.nome }}</span>
             <span class="contato">{{ aluno.telefone }}</span>
             <span class="contato">{{ aluno.email }}</span>
+            <button type="button" (click)="alternarAtivo(aluno)">
+              {{ aluno.ativo ? 'Desativar' : 'Reativar' }}
+            </button>
           </li>
         } @empty {
           <li>Você ainda não tem alunos cadastrados.</li>
@@ -54,7 +60,9 @@
         <p class="aviso de-erro" role="alert">{{ erroDoFormulario() }}</p>
       }
 
-      <button class="botao" type="submit" [disabled]="formulario.invalid">Cadastrar aluno</button>
+      <button class="botao" type="submit" [disabled]="formulario.invalid || enviando()">
+        {{ enviando() ? 'Cadastrando…' : 'Cadastrar aluno' }}
+      </button>
     </form>
   </section>
 </div>

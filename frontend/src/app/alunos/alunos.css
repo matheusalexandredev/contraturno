@@ -25,3 +25,17 @@ li {
 .contato:empty { display: none; }
 
 @media (max-width: 48rem) { .colunas { grid-template-columns: 1fr; } }
+
+li button {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--caneta);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.inativo .nome { color: var(--tinta-fraca); font-weight: 400; }
+.inativo .nome::after { content: ' (desativado)'; }
