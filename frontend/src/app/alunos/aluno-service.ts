@@ -1,0 +1,19 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { API_URL } from '../api/api-url';
+import { Aluno, DadosDoAluno } from './modelos';
+
+@Injectable({ providedIn: 'root' })
+export class AlunoService {
+  private readonly http = inject(HttpClient);
+
+  listar(): Observable<Aluno[]> {
+    return this.http.get<Aluno[]>(`${API_URL}/alunos`);
+  }
+
+  cadastrar(dados: DadosDoAluno): Observable<Aluno> {
+    return this.http.post<Aluno>(`${API_URL}/alunos`, dados);
+  }
+}

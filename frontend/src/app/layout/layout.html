@@ -3,7 +3,9 @@
   <nav aria-label="Principal">
     <a routerLink="/" routerLinkActive="atual" ariaCurrentWhenActive="page"
        [routerLinkActiveOptions]="{ exact: true }">Início</a>
-    <!-- O link para a tela de alunos entra aqui. -->
+    @if (usuario()?.perfil === 'PROFESSOR') {
+      <a routerLink="/alunos" routerLinkActive="atual" ariaCurrentWhenActive="page">Alunos</a>
+    }
   </nav>
   <span class="nome">{{ usuario()?.nome }}</span>
   <button type="button" (click)="sair()">Sair</button>

@@ -1,0 +1,36 @@
+<h1>Alunos</h1>
+
+@if (carregando()) {
+  <p>Carregando os alunos…</p>
+} @else if (erro()) {
+  <p class="aviso de-erro">{{ erro() }}</p>
+} @else {
+  @for (aluno of alunos(); track aluno.id) {
+    <p>{{ aluno.nome }}</p>
+  } @empty {
+    <p>Você ainda não tem alunos cadastrados.</p>
+  }
+}
+
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="cadastrar()">
+  <div class="campo">
+    <label for="nome">Nome</label>
+    <input id="nome" formControlName="nome">
+  </div>
+
+  <div class="campo">
+    <label for="email">E-mail (opcional)</label>
+    <input id="email" type="email" formControlName="email">
+  </div>
+
+  <div class="campo">
+    <label for="telefone">Telefone (opcional)</label>
+    <input id="telefone" type="tel" formControlName="telefone">
+  </div>
+
+  @if (erroDoFormulario()) {
+    <p class="aviso de-erro">{{ erroDoFormulario() }}</p>
+  }
+
+  <button class="botao" type="submit" [disabled]="formulario.invalid">Cadastrar aluno</button>
+</form>

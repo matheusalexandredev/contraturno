@@ -27,7 +27,11 @@ export const routes: Routes = [
         title: 'Início | Contraturno',
         loadComponent: () => import('./inicio/inicio').then((m) => m.Inicio),
       },
-      // A tela de alunos entra aqui.
+            {
+        path: 'alunos',
+        title: 'Alunos | Contraturno',
+        loadComponent: () => import('./alunos/alunos').then((m) => m.Alunos),
+      },
     ],
   },
   { path: '**', redirectTo: '' },
