@@ -1,0 +1,23 @@
+<main>
+  <p class="marca">Contraturno</p>
+  <div class="conteudo"><ng-content /></div>
+</main>
+
+<aside>
+  <p class="frase">Depois da escola, a aula é com você.</p>
+  <div class="semana" aria-hidden="true">
+    <div class="dias">
+      @for (dia of dias; track dia) {
+        <span>{{ dia }}</span>
+      }
+    </div>
+    <div class="escola">manhã na escola</div>
+    <div class="tarde">
+      @for (aula of aulas; track $index) {
+        <span class="aula" [style.grid-column]="aula.coluna" [style.grid-row]="aula.linha + ' / span ' + aula.duracao">
+          {{ aula.aluno }}
+        </span>
+      }
+    </div>
+  </div>
+</aside>

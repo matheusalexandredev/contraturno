@@ -1,0 +1,34 @@
+import { Routes } from '@angular/router';
+
+import { somenteLogado, somenteVisitante } from './autenticacao/guardas';
+
+// O loadComponent baixa o código de cada tela só quando ela é aberta.
+export const routes: Routes = [
+  {
+    path: 'entrar',
+    title: 'Entrar | Contraturno',
+    canActivate: [somenteVisitante],
+    loadComponent: () => import('./autenticacao/entrar/entrar').then((m) => m.Entrar),
+  },
+  {
+    path: 'cadastro',
+    title: 'Criar conta | Contraturno',
+    canActivate: [somenteVisitante],
+    loadComponent: () => import('./autenticacao/cadastro/cadastro').then((m) => m.Cadastro),
+  },
+  {
+    // Tudo aqui dentro exige login e aparece com o menu no topo.
+    path: '',
+    canActivate: [somenteLogado],
+    loadComponent: () => import('./layout/layout').then((m) => m.Layout),
+    children: [
+      {
+        path: '',
+        title: 'Início | Contraturno',
+        loadComponent: () => import('./inicio/inicio').then((m) => m.Inicio),
+      },
+      // A tela de alunos entra aqui.
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

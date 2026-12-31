@@ -1,0 +1,26 @@
+h1 { overflow-wrap: anywhere; }
+section { margin-top: 2.5rem; }
+
+h2 { margin-bottom: 1rem; }
+
+h3 { margin: 1.5rem 0 0; font: 700 1.0625rem/1.5 var(--texto); }
+h3::first-letter { text-transform: uppercase; }
+
+/* Linhas de caderno, com o horário marcado de amarelo. */
+ul { margin: 0; padding: 0; list-style: none; }
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--pauta);
+}
+
+.horario { padding: 0 0.375rem; background: var(--marca-texto); font-variant-numeric: tabular-nums; }
+.pessoa { font-weight: 700; overflow-wrap: anywhere; }
+
+.vazio { padding: 0.75rem 0; border-block: 1px solid var(--pauta); color: var(--tinta-fraca); }
+
+.aviso { display: grid; gap: 0.75rem; justify-items: start; }

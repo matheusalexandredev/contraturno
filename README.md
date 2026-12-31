@@ -2,13 +2,13 @@
 
 Plataforma para professores particulares organizarem alunos e aulas.
 
-**Status:** em desenvolvimento. A API da primeira versão está pronta. Próxima etapa: telas em Angular.
+**Status:** em desenvolvimento. A API da primeira versão está pronta e as telas estão em construção.
 
 ## Tecnologias
 
 - MySQL 8.0
 - Java 21, Spring Boot 4, Spring Security (JWT) e JPA
-- Angular (planejado)
+- Angular 21
 
 ## Roteiro
 
@@ -17,8 +17,15 @@ Plataforma para professores particulares organizarem alunos e aulas.
 - [x] Cadastro de alunos
 - [x] Login de professor e aluno
 - [x] Agenda de aulas
-- [ ] Telas em Angular
+- [x] Telas de login, cadastro e início
+- [ ] Telas de alunos e agenda
 - [ ] Plano de estudos, evolução com gráficos, mensalidades e chat
+
+## Pastas
+
+- `db`: criação e testes do banco.
+- `backend`: a API em Java.
+- `frontend`: as telas em Angular.
 
 ## Modelo de dados
 
@@ -53,6 +60,17 @@ Com o JDK 21 e o banco criado:
 2. Abra a pasta `backend` no IntelliJ e execute `ContraturnoApplication`.
 
 Os testes usam o mesmo banco e desfazem os dados no final. Para rodá-los, execute `test` no painel do Maven.
+
+## Como rodar as telas
+
+Com a API ligada e o Node 22.12 ou mais novo da linha 22, na pasta `frontend`:
+
+```bash
+npm ci
+npm start
+```
+
+Depois, abra `http://localhost:4200`. Use `npm test` para rodar os testes.
 
 ## Endereços da API
 

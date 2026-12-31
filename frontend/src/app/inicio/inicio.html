@@ -1,0 +1,28 @@
+<h1>Olá, {{ usuario()?.nome }}</h1>
+
+<section aria-labelledby="proximas">
+  <h2 id="proximas">Aulas dos próximos 7 dias</h2>
+
+  @if (carregando()) {
+    <p role="status">Carregando as aulas…</p>
+  } @else if (erro()) {
+    <div class="aviso de-erro" role="alert">
+      <p>{{ erro() }}</p>
+      <button class="botao" type="button" (click)="carregar()">Tentar de novo</button>
+    </div>
+  } @else {
+    @for (dia of dias(); track dia.data) {
+      <h3>{{ dia.data | date: "EEEE, d 'de' MMMM" }}</h3>
+      <ul>
+        @for (aula of dia.aulas; track aula.id) {
+          <li>
+            <span class="horario">{{ aula.inicio | date: 'HH:mm' }} às {{ aula.fim | date: 'HH:mm' }}</span>
+            <span class="pessoa">{{ aula.professorNome ? 'com ' + aula.professorNome : aula.alunoNome }}</span>
+          </li>
+        }
+      </ul>
+    } @empty {
+      <p class="vazio">Nenhuma aula marcada para os próximos dias.</p>
+    }
+  }
+</section>

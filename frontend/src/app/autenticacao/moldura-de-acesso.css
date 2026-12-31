@@ -1,0 +1,78 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  min-height: 100dvh;
+}
+
+main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 2rem clamp(1.25rem, 5vw, 4.5rem) 3rem;
+}
+
+.marca { color: var(--caneta); font: 750 1.375rem/1 var(--titulo); letter-spacing: -0.02em; }
+
+.conteudo {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 25rem;
+  padding-top: 2rem;
+}
+
+aside {
+  display: grid;
+  align-content: center;
+  gap: 2.5rem;
+  padding: 3rem clamp(1.5rem, 5vw, 4.5rem);
+  background: var(--caneta);
+  color: var(--papel);
+}
+
+.frase {
+  text-wrap: balance;
+  font: 700 clamp(2.25rem, 4.2vw, 3.75rem)/1 var(--titulo);
+  letter-spacing: -0.035em;
+}
+
+/* A grade de horários: a manhã é da escola, a tarde é das aulas particulares. */
+.dias, .tarde { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dias { padding-bottom: 0.5rem; }
+.dias span { padding-left: 0.5rem; }
+
+.escola {
+  display: grid;
+  place-items: center;
+  height: 5.5rem;
+  background: repeating-linear-gradient(-45deg, #2f51cc 0 6px, #2646c0 6px 12px);
+  color: #d3ddff;
+}
+
+.tarde {
+  grid-template-rows: repeat(5, 2.75rem);
+  background:
+    linear-gradient(to right, var(--pauta) 1px, transparent 1px) 0 0 / 20% 100%,
+    linear-gradient(to bottom, var(--pauta) 1px, transparent 1px) 0 0 / 100% 2.75rem,
+    var(--papel);
+}
+
+.aula {
+  margin: 3px;
+  padding: 0.375rem 0.5rem;
+  overflow: hidden;
+  background: var(--marca-texto);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+}
+
+/* No celular, o formulário vem primeiro e a grade sai. */
+@media (max-width: 56rem) {
+  :host { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .conteudo { align-content: start; max-width: 30rem; }
+  aside { padding-block: 1.5rem; }
+  .semana { display: none; }
+  .frase { font-size: 1.5rem; letter-spacing: -0.02em; }
+}
