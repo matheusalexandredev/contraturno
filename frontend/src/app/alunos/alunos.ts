@@ -9,6 +9,7 @@ import { Aluno } from './modelos';
   selector: 'app-alunos',
   imports: [ReactiveFormsModule],
   templateUrl: './alunos.html',
+  styleUrl: './alunos.css',
 })
 export class Alunos {
   private readonly alunoService = inject(AlunoService);

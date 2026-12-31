@@ -75,7 +75,7 @@ a { color: var(--caneta); text-underline-offset: 0.2em; }
 }
 
 .botao:hover { background: var(--caneta-escura); }
-.botao:disabled { opacity: 0.6; cursor: progress; }
+.botao:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .aviso {
   padding: 0.75rem 1rem;
