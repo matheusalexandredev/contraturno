@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { somenteLogado, somenteVisitante } from './autenticacao/guardas';
+import { somenteLogado, somenteProfessor, somenteVisitante } from './autenticacao/guardas';
 
 // O loadComponent baixa o código de cada tela só quando ela é aberta.
 export const routes: Routes = [
@@ -30,6 +30,7 @@ export const routes: Routes = [
       {
         path: 'alunos',
         title: 'Alunos | Contraturno',
+        canActivate: [somenteProfessor],
         loadComponent: () => import('./alunos/alunos').then((m) => m.Alunos),
       },
       {

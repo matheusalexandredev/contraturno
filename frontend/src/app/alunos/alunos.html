@@ -18,9 +18,22 @@
             <span class="nome">{{ aluno.nome }}</span>
             <span class="contato">{{ aluno.telefone }}</span>
             <span class="contato">{{ aluno.email }}</span>
-            <button type="button" (click)="alternarAtivo(aluno)">
-              {{ aluno.ativo ? 'Desativar' : 'Reativar' }}
-            </button>
+            <span class="acoes">
+              @if (aluno.temLogin) {
+                <span class="contato">Tem login</span>
+              } @else if (aluno.ativo) {
+                <button type="button" (click)="abrirOuFecharLogin(aluno)">
+                  {{ aluno.id === idCriandoLogin() ? 'Fechar' : 'Criar login' }}
+                </button>
+              }
+              <button type="button" (click)="alternarAtivo(aluno)">
+                {{ aluno.ativo ? 'Desativar' : 'Reativar' }}
+              </button>
+            </span>
+
+            @if (aluno.id === idCriandoLogin()) {
+              <app-criar-login [aluno]="aluno" (criado)="aoCriarLogin()" />
+            }
           </li>
         } @empty {
           <li>Você ainda não tem alunos cadastrados.</li>

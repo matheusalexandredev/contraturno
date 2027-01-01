@@ -27,8 +27,11 @@ li {
 
 @media (max-width: 48rem) { .colunas { grid-template-columns: 1fr; } }
 
-li button {
-  margin-left: auto;
+.acoes { display: flex; gap: 1.25rem; margin-left: auto; }
+
+app-criar-login { flex-basis: 100%; padding: 1rem; background: var(--mesa); }
+
+.acoes button {
   padding: 0;
   border: 0;
   background: none;

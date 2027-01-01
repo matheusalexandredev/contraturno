@@ -19,7 +19,8 @@ Plataforma para professores particulares organizarem alunos e aulas.
 - [x] Agenda de aulas
 - [x] Telas de login, cadastro e início
 - [x] Telas de alunos e agenda
-- [ ] Editar aluno e criar o login dele pela tela
+- [x] Criar o login do aluno pela tela
+- [ ] Editar aluno e trocar a senha pela tela
 - [ ] Colocar no ar
 - [ ] Plano de estudos, evolução com gráficos, mensalidades e chat
 

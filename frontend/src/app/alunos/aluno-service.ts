@@ -20,4 +20,9 @@ export class AlunoService {
   alterarAtivo(id: number, ativo: boolean): Observable<Aluno> {
     return this.http.patch<Aluno>(`${API_URL}/alunos/${id}/ativo`, { ativo });
   }
+
+  criarLogin(id: number, email: string, senha: string): Observable<Aluno> {
+    return this.http.post<Aluno>(`${API_URL}/alunos/${id}/login`, { email, senha });
+  }
+
 }
