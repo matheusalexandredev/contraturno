@@ -5,10 +5,11 @@ import { lerErro } from '../api/erro-da-api';
 import { AlunoService } from './aluno-service';
 import { Aluno } from './modelos';
 import { CriarLogin } from './criar-login';
+import { EditarAluno } from './editar-aluno';
 
 @Component({
   selector: 'app-alunos',
-  imports: [ReactiveFormsModule, CriarLogin],
+  imports: [ReactiveFormsModule, CriarLogin, EditarAluno],
   templateUrl: './alunos.html',
   styleUrl: './alunos.css',
 })
@@ -22,6 +23,7 @@ export class Alunos {
   protected readonly enviando = signal(false);
   protected readonly erroDaLista = signal('');
   protected readonly idCriandoLogin = signal<number | null>(null); // aluno com o formulário de login aberto
+  protected readonly idEditando = signal<number | null>(null); // aluno com o formulário de edição aberto
 
   protected readonly formulario = inject(NonNullableFormBuilder).group({
     nome: ['', [Validators.required, Validators.maxLength(120)]],
@@ -53,7 +55,18 @@ export class Alunos {
     });
   }
 
+  protected abrirOuFecharEdicao(aluno: Aluno): void {
+    this.idCriandoLogin.set(null);
+    this.idEditando.set(this.idEditando() === aluno.id ? null : aluno.id);
+  }
+
+  protected aoEditar(): void {
+    this.idEditando.set(null);
+    this.carregar();
+  }
+
   protected abrirOuFecharLogin(aluno: Aluno): void {
+    this.idEditando.set(null);
     this.idCriandoLogin.set(this.idCriandoLogin() === aluno.id ? null : aluno.id);
   }
 

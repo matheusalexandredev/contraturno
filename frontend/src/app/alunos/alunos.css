@@ -27,9 +27,9 @@ li {
 
 @media (max-width: 48rem) { .colunas { grid-template-columns: 1fr; } }
 
-.acoes { display: flex; gap: 1.25rem; margin-left: auto; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-left: auto; }
 
-app-criar-login { flex-basis: 100%; padding: 1rem; background: var(--mesa); }
+app-criar-login, app-editar-aluno { flex-basis: 100%; padding: 1rem; background: var(--mesa); }
 
 .acoes button {
   padding: 0;

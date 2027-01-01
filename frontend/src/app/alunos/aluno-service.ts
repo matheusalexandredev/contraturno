@@ -25,4 +25,7 @@ export class AlunoService {
     return this.http.post<Aluno>(`${API_URL}/alunos/${id}/login`, { email, senha });
   }
 
+  atualizar(id: number, dados: DadosDoAluno): Observable<Aluno> {
+    return this.http.put<Aluno>(`${API_URL}/alunos/${id}`, dados);
+  }
 }

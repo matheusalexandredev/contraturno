@@ -34,6 +34,11 @@ export const routes: Routes = [
         loadComponent: () => import('./alunos/alunos').then((m) => m.Alunos),
       },
       {
+        path: 'conta',
+        title: 'Minha conta | Contraturno',
+        loadComponent: () => import('./conta/conta').then((m) => m.Conta),
+      },
+      {
         path: 'agenda',
         title: 'Agenda | Contraturno',
         loadComponent: () => import('./agenda/agenda').then((m) => m.Agenda),

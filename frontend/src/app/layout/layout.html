@@ -8,7 +8,7 @@
       <a routerLink="/alunos" routerLinkActive="atual" ariaCurrentWhenActive="page">Alunos</a>
     }
   </nav>
-  <span class="nome">{{ usuario()?.nome }}</span>
+  <a class="nome" routerLink="/conta" title="Minha conta">{{ usuario()?.nome }}</a>
   <button type="button" (click)="sair()">Sair</button>
 </header>
 

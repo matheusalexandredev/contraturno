@@ -19,6 +19,9 @@
             <span class="contato">{{ aluno.telefone }}</span>
             <span class="contato">{{ aluno.email }}</span>
             <span class="acoes">
+              <button type="button" (click)="abrirOuFecharEdicao(aluno)">
+                {{ aluno.id === idEditando() ? 'Fechar' : 'Editar' }}
+              </button>
               @if (aluno.temLogin) {
                 <span class="contato">Tem login</span>
               } @else if (aluno.ativo) {
@@ -30,6 +33,10 @@
                 {{ aluno.ativo ? 'Desativar' : 'Reativar' }}
               </button>
             </span>
+
+            @if (aluno.id === idEditando()) {
+              <app-editar-aluno [aluno]="aluno" (editado)="aoEditar()" />
+            }
 
             @if (aluno.id === idCriandoLogin()) {
               <app-criar-login [aluno]="aluno" (criado)="aoCriarLogin()" />

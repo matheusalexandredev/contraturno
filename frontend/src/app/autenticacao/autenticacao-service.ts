@@ -25,6 +25,10 @@ export class AutenticacaoService {
     return this.http.post<Sessao>(`${API_URL}/auth/cadastro`, dados).pipe(tap((sessao) => this.salvar(sessao)));
   }
 
+  trocarSenha(senhaAtual: string, novaSenha: string): Observable<void> {
+    return this.http.put<void>(`${API_URL}/auth/senha`, { senhaAtual, novaSenha });
+  }
+
   sair(): void {
     sessionStorage.removeItem(CHAVE);
     this.sessao.set(null);
